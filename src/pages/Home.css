@@ -229,6 +229,31 @@
   overflow: hidden;
 }
 
+.image-skeleton {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-surface-elevated);
+}
+
+.image-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+.profile-frame__skeleton {
+  z-index: 2;
+  border-radius: 50%;
+}
+
 .profile-frame::before {
   content: "";
   position: absolute;
@@ -256,6 +281,16 @@
   object-fit: cover;
   border-radius: 50%;
   border: 4px solid var(--color-bg);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.profile-img.is-loaded {
+  opacity: 1;
+}
+
+.image-skeleton.is-hidden {
+  display: none;
 }
 
 .domains {
@@ -593,13 +628,32 @@
   position: relative;
   height: 160px;
   overflow: hidden;
+  background: var(--color-surface-elevated);
+}
+
+.project-card__image .image-skeleton {
+  z-index: 1;
+}
+
+.project-card__image img {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.5s;
+}
+
+.project-card__image.is-loaded img {
+  opacity: 1;
+}
+
+.project-card__image:not(.is-loaded) img {
+  transform: none;
 }
 
 .project-card__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s;
 }
 
 .project-card:hover .project-card__image img {
@@ -792,6 +846,10 @@
 }
 
 @media (max-width: 600px) {
+  .hero {
+    min-height: 100svh;
+  }
+
   .hero__visual {
     min-height: 220px;
   }
@@ -811,5 +869,106 @@
 
   .section {
     padding: 3.5rem 0;
+  }
+
+  .hero__actions .button {
+    flex: 1 1 10rem;
+  }
+}
+
+.button:active,
+.theme-toggle:active,
+.nav__toggle:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible,
+.hero__social-link:focus-visible,
+.project-card:focus-visible,
+.explore-card:focus-visible,
+.nav__logo:focus-visible,
+.nav__back:focus-visible,
+.nav__link:focus-visible,
+.theme-toggle:focus-visible,
+.nav__toggle:focus-visible {
+  outline: 2px solid var(--color-adas);
+  outline-offset: 4px;
+}
+
+.domain-card__icon,
+.stack__group-title i,
+.explore-card i:first-child {
+  transition: transform 0.25s ease;
+}
+
+.domain-card:hover .domain-card__icon,
+.explore-card:hover i:first-child {
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+.project-card__link i,
+.explore-card__arrow {
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover .project-card__link i {
+  transform: translate(2px, -2px);
+}
+
+@supports (animation-timeline: view()) {
+  .about__content,
+  .about__roles,
+  .domain-card,
+  .stack__group,
+  .tool-card,
+  .project-card,
+  .explore-card,
+  .contact .bd-grid {
+    animation: home-scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 28%;
+  }
+
+  .domains__grid > :nth-child(2),
+  .stack__tools > :nth-child(even),
+  .projects__grid > :nth-child(even) {
+    animation-delay: 70ms;
+  }
+
+  @keyframes home-scroll-reveal {
+    from {
+      opacity: 0.35;
+      transform: translateY(22px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero__inner {
+    gap: clamp(4rem, 8vw, 9rem);
+  }
+
+  .hero__name {
+    font-size: clamp(4rem, 5vw, 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio *,
+  .portfolio *::before,
+  .portfolio *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .image-skeleton::after {
+    animation: none;
   }
 }

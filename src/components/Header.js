@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import ViewTransitionLink from './ViewTransitionLink';
 import { useTheme } from '../hooks/useTheme';
 import './Header.css';
 
@@ -63,10 +64,10 @@ const Header = () => {
   return (
     <header className={`l-header ${scrolled ? 'scrolled' : ''}`}>
       <nav className="nav">
-        <Link to="/" className="nav__logo">
+        <ViewTransitionLink to="/" className="nav__logo">
           <span className="nav__logo-dot" />
           Robin CR
-        </Link>
+        </ViewTransitionLink>
 
         {isHomePage ? (
           <div className={`nav__menu ${menuOpen ? 'show' : ''}`}>
@@ -86,10 +87,10 @@ const Header = () => {
             </ul>
           </div>
         ) : (
-          <Link to="/" className="nav__back">
+          <ViewTransitionLink to="/" className="nav__back">
             <i className="bx bx-arrow-back" />
             Back to Home
-          </Link>
+          </ViewTransitionLink>
         )}
 
         <div className="nav__actions">

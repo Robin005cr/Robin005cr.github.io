@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import ViewTransitionLink from '../components/ViewTransitionLink';
 import { useTypewriter } from '../hooks/useTypewriter';
 import './Home.css';
 
@@ -12,6 +12,12 @@ const Home = () => {
   ];
 
   const typewriterText = useTypewriter(titles);
+  const [loadedProjectImages, setLoadedProjectImages] = useState({});
+  const [profileImageLoaded, setProfileImageLoaded] = useState(false);
+
+  const markProjectImageLoaded = (title) => {
+    setLoadedProjectImages((loadedImages) => ({ ...loadedImages, [title]: true }));
+  };
 
   const domains = [
     {
@@ -178,7 +184,17 @@ const Home = () => {
             <div className="hero__ring hero__ring--2" aria-hidden="true" />
             <div className="hero__ring hero__ring--3" aria-hidden="true" />
             <div className="profile-frame">
-              <img src="/assets/img/robin2.jpg" alt="Robin CR" className="profile-img" />
+              <span
+                className={`image-skeleton profile-frame__skeleton${profileImageLoaded ? ' is-hidden' : ''}`}
+                aria-hidden="true"
+              />
+              <img
+                src="/assets/img/robin2.jpg"
+                alt="Robin CR"
+                className={`profile-img${profileImageLoaded ? ' is-loaded' : ''}`}
+                onLoad={() => setProfileImageLoaded(true)}
+                onError={() => setProfileImageLoaded(true)}
+              />
             </div>
           </div>
         </div>
@@ -319,8 +335,15 @@ const Home = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <div className="project-card__image">
-                  <img src={project.image} alt={project.title} loading="lazy" />
+                <div className={`project-card__image${loadedProjectImages[project.title] ? ' is-loaded' : ''}`}>
+                  <span className="image-skeleton" aria-hidden="true" />
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    onLoad={() => markProjectImageLoaded(project.title)}
+                    onError={() => markProjectImageLoaded(project.title)}
+                  />
                   <span className="project-card__category">{project.category}</span>
                 </div>
                 <div className="project-card__body">
@@ -347,11 +370,11 @@ const Home = () => {
           <h2 className="section-title">More From My Journey</h2>
           <div className="explore__grid">
             {exploreLinks.map(link => (
-              <Link key={link.to} to={link.to} className="explore-card">
+              <ViewTransitionLink key={link.to} to={link.to} className="explore-card">
                 <i className={`bx ${link.icon}`} />
                 <span>{link.label}</span>
                 <i className="bx bx-right-arrow-alt explore-card__arrow" />
-              </Link>
+              </ViewTransitionLink>
             ))}
           </div>
         </div>
