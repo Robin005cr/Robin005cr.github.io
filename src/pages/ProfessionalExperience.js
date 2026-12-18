@@ -41,7 +41,7 @@ const ProfessionalExperience = () => {
               Embedded Software Developer, Bosch, Coimbatore
             </a>
           </h3>
-          <span>August 2022 – December 2024</span>
+          <span>October 2022 – December 2024</span>
         </div>
 
         <div className="timeline-item">
@@ -53,14 +53,14 @@ const ProfessionalExperience = () => {
               Software Developer, Gadgeon Smart Systems, Kochi
             </a>
           </h3>
-          <span>July 2021 – August 2022</span>
+          <span>July 2021 – September 2022</span>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto p-6">
         <header className="mb-10">
           <h1 id="job-ari" className="text-4xl font-bold text-teal-400">Autonomy Software Engineer – ARi</h1>
-          <h3 id="job-ari" className="text-black">Client : Caterpillar</h3>
+          <h3 className="text-black">Caterpillar</h3>
           <p className="text-black">January 2025 – Present</p>
         </header>
         <div className="flex justify-center mb-10">
@@ -71,18 +71,19 @@ const ProfessionalExperience = () => {
           <p className="mb-4">The project is to develop a lidar perception system for a surface hauling truck to detect moving obstacles, path planning, and sensor fusion.</p>
           <h2 className="text-2xl font-semibold text-black mb-2">My Contributions</h2>
           <ul className="list-disc ml-6 space-y-2 text-black">
-            <li>Engineered moving obstacle detection solutions leveraging lidar sensors.</li>
-            <li>Built and optimized range image-to-point-cloud converters, enabling support for multiple lidar types.</li>
-            <li>Developed boundary and berm detection feature for minesite.</li>
-            <li>Supported the development of the rut detection feature for haul trucks.</li>
-            <li>Integrated open-source point cloud libraries(PCL) into C++ projects to accelerate development.</li>
-            <li>Worked on path planning, sensor fusion, and SLAM algorithms.</li>
-            <li>Drove KPI improvements by investigating and resolving root causes of KPI mismatches.</li>
-            <li>Developed robust backend systems for a playback tool.</li>
-            <li>	Configured and managed ROS TF tree, defining coordinate frames and static transforms via YAML.</li>
-            <li>	Developed a utility to visualize vehicle movement with the help of plotly library.</li>
+            <li>Engineered Moving Obstacle Detection and motion compensation solutions for lidar.</li>
+            <li>Built and optimized range image-to-point cloud converters, enabling support for multiple lidar types.</li>
+            <li>Developed rut and berm detection feature for mine site.</li>
+            <li>Supported the development of surveying zones and boundaries of mine site.</li>
+            <li>Configured and managed ROS TF tree, defining coordinate frames and static transforms via YAML.</li>
+            <li>Developed custom ROS messages and interfaces for odometry and GNSS data.</li>
+            <li>Actively contributed to the development of Grid based simulation tool with the help of FLTK library for GUI.</li>
+            <li>Pioneered a utility for CPU benchmarking to analyze the performance of developed algorithms.</li>
+            <li>Developed a utility to visualize vehicle movement with the help of plotly library.</li>
             <li>Performed core dump analysis to identify root causes of system crashes and runtime failures.</li>
-
+            <li>Performed profiling, call graph, and memory footprint analysis for the developed modules.</li>
+            <li>Performed development testing using ROS tools (rviz, rqt).</li>
+            <li>Integrated open-source libraries like OpenPCL and Eigen into the codebase to accelerate development.</li>
           </ul>
         </section>
 
@@ -93,7 +94,7 @@ const ProfessionalExperience = () => {
 
         <section className="mb-10">
           <h2 className="text-2xl font-semibold text-black mb-2">1. Interior Monitoring System (IMS)</h2>
-          <h3 id="job-bosch" className="text-black">Client : Ford, Stellantis</h3>
+          <h3 className="text-black">Client : Ford, Stellantis</h3>
           <p className="mb-4">IMS project was initially introduced in order to detect the activities of driver
             and alert the driver in case of emergency.
             It will detects driver drowsiness, distraction, and impairment.
@@ -136,7 +137,7 @@ const ProfessionalExperience = () => {
         </section>
         <section className="mb-10">
           <h2 className="text-2xl font-semibold text-black mb-2">2. Digital Instrument Cluster</h2>
-          <h3 id="job-bosch" className="text-black">Client : Volvo </h3>
+          <h3 className="text-black">Client : Volvo</h3>
           <p className="mb-4">DIC is a digital display that will show the necessary measurements like speed,fuel-level,time,indications to the driver.</p>
         </section>
 
@@ -185,6 +186,17 @@ const ProfessionalExperience = () => {
             <li>Ware house - Interfaced GPS sensor for the movement of trucks.</li>
             <li>Farm house - Developed the encoder-decoder for temperature and humidity sensors.</li>
             <li>Malls - BLE sensors for sharing shop location</li>
+          </ul>
+        </section>
+        <section className="mb-10">
+          <h2 className="text-2xl font-semibold text-black mb-4">My Contributions</h2>
+          <ul className="list-disc ml-6 space-y-2 text-black">
+            <li>Interfaced accelerometer, gyroscope, and IMU sensors with an ARM-based microcontroller.</li>
+            <li>Developed codecs and custom protocols for different sensors in a Real Time Linux environment.</li>
+            <li>Integrated the GPS with the cloudgate gateway to monitor truck locations in the warehouse.</li>
+            <li>Developed custom Lua dissectors to handle PCAP data.</li>
+            <li>Actively contributed to the development of BSP for a Nordic Semiconductor board.</li>
+            <li>Handled the development of Nodegraph (Luvit red) tool in C++.</li>
           </ul>
         </section>
       </div>
